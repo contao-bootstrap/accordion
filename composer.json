@@ -47,7 +47,8 @@
     "phpcq/runner-bootstrap": "@dev"
   },
   "conflict": {
-    "contao/manager-plugin": "<2.1 || >= 3.0"
+    "contao/manager-plugin": "<2.1 || >= 3.0",
+    "terminal42/escargot": "1.6.0"
   },
   "minimum-stability": "dev",
   "prefer-stable": true,
