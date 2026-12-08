@@ -5,6 +5,18 @@ Changelog
 Unreleased
 ----------
 
+3.1.1 (2026-12-08)
+------------------
+
+### Changed
+
+ - Raise the minimum version of doctrine/dbal 3 to 3.10.
+
+### Fixed
+
+ - Conflict with terminal42/escargot 1.6.0, which requires the Composer plugin terminal42/contao-build-tools
+   and aborts the installation.
+
 3.1.0 (2026-04-29)
 ------------------
 
