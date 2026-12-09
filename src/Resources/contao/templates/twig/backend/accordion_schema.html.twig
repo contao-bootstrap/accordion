@@ -1,11 +1,6 @@
 {% trans_default_domain 'contao_modules' %}
 
 <div class="bs-preview bs-preview-accordion" data-bs-preview="accordion">
-  <div class="tl_gray">
-    <span class="upper">### {{ ('CTE.' ~ type ~ '.0')|trans }} ###</span>
-    {% if title %}<span style="color: {{ color }}">{{ title }}</span>{% endif %}
-  </div>
-
   {% for item in items %}
     {% set open = item.expanded %}
     <div class="bs-preview-accordion-item" data-bs-preview-item="{{ item.id }}" data-bs-preview-open="{{ open ? 'true' : 'false' }}">
