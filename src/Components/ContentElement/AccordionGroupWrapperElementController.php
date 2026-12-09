@@ -8,11 +8,13 @@ use Contao\ContentModel;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Contao\StringUtil;
+use ContaoBootstrap\Core\Attribute\AsPreviewContainer;
 use Override;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /** @psalm-suppress PropertyNotSetInConstructor */
+#[AsPreviewContainer('bs_accordion_group_wrapper')]
 #[AsContentElement(
     'bs_accordion_group_wrapper',
     'bs_accordion',
