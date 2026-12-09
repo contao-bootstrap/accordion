@@ -31,6 +31,7 @@
   },
   "require": {
     "php": "^8.2",
+    "ext-mbstring": "*",
     "contao-bootstrap/core": "^3.0",
     "contao-community-alliance/meta-palettes": "^2.0",
     "contao/core-bundle": "^5.3",
@@ -54,6 +55,11 @@
   "autoload": {
     "psr-4": {
       "ContaoBootstrap\\Accordion\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "ContaoBootstrap\\Accordion\\Tests\\": "tests/"
     }
   },
   "config": {
