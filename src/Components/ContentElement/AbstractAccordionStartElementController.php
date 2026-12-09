@@ -38,9 +38,10 @@ abstract class AbstractAccordionStartElementController extends AbstractAccordion
             return null;
         }
 
-        $cssID = StringUtil::deserialize($group->cssID, true);
-        if (is_string($cssID[0]) && $cssID[0] !== '') {
-            return $cssID[0];
+        $cssID   = StringUtil::deserialize($group->cssID, true);
+        $groupId = $cssID[0] ?? null;
+        if (is_string($groupId) && $groupId !== '') {
+            return $groupId;
         }
 
         return 'accordion-group-' . $group->id;
