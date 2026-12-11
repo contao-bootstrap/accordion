@@ -12,12 +12,14 @@ services:
             - '@contao_bootstrap.core.helper.color_rotate'
             - '@ContaoBootstrap\Core\Preview\PreviewMode'
             - '@ContaoBootstrap\Accordion\Preview\AccordionSchemaBuilder'
+            - '@netzmacht.contao_toolkit.assets_manager'
 
     ContaoBootstrap\Accordion\Components\ContentElement\AccordionWrapperElementController:
         arguments:
             - '@contao_bootstrap.core.helper.color_rotate'
             - '@ContaoBootstrap\Core\Preview\PreviewMode'
             - '@ContaoBootstrap\Accordion\Preview\AccordionSchemaBuilder'
+            - '@netzmacht.contao_toolkit.assets_manager'
 
     ContaoBootstrap\Accordion\Components\ContentElement\AccordionSingleElementController:
         arguments:

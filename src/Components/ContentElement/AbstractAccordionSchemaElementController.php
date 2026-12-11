@@ -10,6 +10,7 @@ use Contao\CoreBundle\Twig\FragmentTemplate;
 use ContaoBootstrap\Accordion\Preview\AccordionSchemaBuilder;
 use ContaoBootstrap\Core\Helper\ColorRotate;
 use ContaoBootstrap\Core\Preview\PreviewMode;
+use Netzmacht\Contao\Toolkit\View\Assets\AssetsManager;
 use Symfony\Component\HttpFoundation\Response;
 
 /** @psalm-suppress PropertyNotSetInConstructor */
@@ -19,6 +20,7 @@ abstract class AbstractAccordionSchemaElementController extends AbstractContentE
         private readonly ColorRotate $colorRotate,
         private readonly PreviewMode $previewMode,
         protected readonly AccordionSchemaBuilder $schemaBuilder,
+        private readonly AssetsManager $assetsManager,
     ) {
     }
 
@@ -38,7 +40,7 @@ abstract class AbstractAccordionSchemaElementController extends AbstractContentE
             return $template->getResponse();
         }
 
-        $GLOBALS['TL_CSS'][] = 'bundles/contaobootstrapcore/css/preview.css|static';
+        $this->assetsManager->addStylesheet('contao_bootstrap_core::css/preview.css');
 
         $template->setName('backend/accordion_schema');
         $template->set('items', $this->createItems($template, $model));
