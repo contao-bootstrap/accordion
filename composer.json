@@ -30,8 +30,8 @@
     "source": "https://github.com/contao-bootstrap/panel"
   },
   "require": {
-    "php": "^8.2",
-    "contao-bootstrap/core": "^3.0",
+    "php": "^8.3",
+    "contao-bootstrap/core": "^3.3",
     "contao-community-alliance/meta-palettes": "^2.0",
     "contao/core-bundle": "^5.3",
     "doctrine/dbal": "^3.10 || ^4.0",
@@ -39,11 +39,11 @@
     "symfony/config": "^6.4 || ^7.4",
     "symfony/dependency-injection": "^6.4 || ^7.4",
     "symfony/http-foundation": "^6.4 || ^7.4",
-    "symfony/http-kernel": "^6.4 || ^7.4"
+    "symfony/http-kernel": "^6.4 || ^7.4",
+    "symfony/string": "^6.4 || ^7.4"
   },
   "require-dev": {
     "contao/manager-plugin": "^2.1",
-    "netzmacht/phpspec-phpcq-plugin": "@dev",
     "phpcq/runner-bootstrap": "@dev"
   },
   "conflict": {
@@ -55,6 +55,11 @@
   "autoload": {
     "psr-4": {
       "ContaoBootstrap\\Accordion\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "ContaoBootstrap\\Accordion\\Tests\\": "tests/"
     }
   },
   "config": {

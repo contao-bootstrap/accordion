@@ -1,0 +1,21 @@
+{% trans_default_domain 'contao_modules' %}
+
+<div class="bs-preview bs-preview-accordion" data-bs-preview="accordion">
+  {% for item in items %}
+    {% set open = item.expanded %}
+    <div class="bs-preview-accordion-item" data-bs-preview-item="{{ item.id }}" data-bs-preview-open="{{ open ? 'true' : 'false' }}">
+      <div class="bs-preview-accordion-head"><strong>{{ item.headline ?: ('CTE.' ~ (item.single ? 'bs_accordion_single' : 'bs_accordion_wrapper') ~ '.0')|trans }}</strong></div>
+      {% if open or preview_interactive %}
+        <div class="bs-preview-accordion-body" data-bs-preview-pane="{{ item.id }}"{% if not open %} hidden{% endif %}>
+          {% if item.single %}
+            <span class="bs-preview-leaf">{{ item.text }}</span>
+          {% else %}
+            {% for child in item.children %}
+              {{ bs_preview_child(child) }}
+            {% endfor %}
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>

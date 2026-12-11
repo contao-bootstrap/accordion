@@ -5,37 +5,28 @@ declare(strict_types=1);
 namespace ContaoBootstrap\Accordion\Components\ContentElement;
 
 use Contao\ContentModel;
-use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Contao\StringUtil;
-use ContaoBootstrap\Core\Helper\ColorRotate;
+use ContaoBootstrap\Core\Attribute\AsPreviewContainer;
 use Override;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /** @psalm-suppress PropertyNotSetInConstructor */
+#[AsPreviewContainer('bs_accordion_group_wrapper')]
 #[AsContentElement(
     'bs_accordion_group_wrapper',
     'bs_accordion',
     nestedFragments: ['allowedTypes' => ['bs_accordion_wrapper', 'bs_accordion_single']],
 )]
-final class AccordionGroupWrapperElementController extends AbstractContentElementController
+final class AccordionGroupWrapperElementController extends AbstractAccordionSchemaElementController
 {
-    public function __construct(private readonly ColorRotate $colorRotate)
-    {
-    }
-
     #[Override]
     protected function getResponse(FragmentTemplate $template, ContentModel $model, Request $request): Response
     {
         if ($this->isBackendScope($request)) {
-            $template->setName('backend/accordion_wildcard');
-
-            $template->set('title', $this->getTitle($model));
-            $template->set('color', $this->colorRotate->getColor('ce:' . $model->id));
-
-            return $template->getResponse();
+            return $this->getBackendResponse($template, $model);
         }
 
         $template->set('groupId', 'accordion-group-' . $model->id);
@@ -43,7 +34,15 @@ final class AccordionGroupWrapperElementController extends AbstractContentElemen
         return $template->getResponse();
     }
 
-    private function getTitle(ContentModel $model): string
+    /** {@inheritDoc} */
+    #[Override]
+    protected function createItems(FragmentTemplate $template, ContentModel $model): array
+    {
+        return $this->schemaBuilder->build($template->get('nested_fragments') ?? []);
+    }
+
+    #[Override]
+    protected function getTitle(ContentModel $model): string
     {
         $headline = StringUtil::deserialize($model->headline, true);
 
