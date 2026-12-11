@@ -39,6 +39,7 @@ abstract class AbstractAccordionSchemaElementController extends AbstractContentE
         }
 
         $GLOBALS['TL_CSS'][] = 'bundles/contaobootstrapcore/css/preview.css|static';
+        $GLOBALS['TL_CSS'][] = 'bundles/contaobootstrapaccordion/css/preview.css|static';
 
         $template->setName('backend/accordion_schema');
         $template->set('items', $this->createItems($template, $model));
