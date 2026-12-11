@@ -32,7 +32,7 @@ final class AccordionGroupWrapperElementControllerTest extends TestCase
         $items = $this->builder()->build($this->fragments());
 
         self::assertTrue($items[2]['single']);
-        self::assertSame(str_repeat('a', 160), $items[2]['text']);
+        self::assertSame(str_repeat('a', 159) . '…', $items[2]['text']);
         self::assertSame('', $items[0]['text']);
     }
 

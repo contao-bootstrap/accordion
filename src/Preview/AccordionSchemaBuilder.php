@@ -11,9 +11,8 @@ use Contao\StringUtil;
 
 use function is_array;
 use function is_string;
-use function mb_substr;
 use function strip_tags;
-use function trim;
+use function Symfony\Component\String\u;
 
 /**
  * Builds the item list of the static accordion schema preview.
@@ -130,6 +129,6 @@ final class AccordionSchemaBuilder
 
     private function excerpt(string $text): string
     {
-        return mb_substr(trim(strip_tags($text)), 0, self::EXCERPT_LENGTH);
+        return u(strip_tags($text))->trim()->truncate(self::EXCERPT_LENGTH, '…')->toString();
     }
 }
