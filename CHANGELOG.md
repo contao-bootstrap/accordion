@@ -5,6 +5,10 @@ Changelog
 Unreleased
 ----------
 
+### Changed
+
+ - Require PHP ^8.3 and contao-bootstrap/core ^3.3
+
 3.1.1 (2026-12-08)
 ------------------
 
