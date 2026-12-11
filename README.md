@@ -70,7 +70,7 @@ Migration
 -------
 
 To automatically migrate your accordion from Start- and Stop-Wrappers to nested fragments, you have to enable the
-migration by creating `config/packages/contao_bootstrap_accordion.yaml` with the following content:
+migration in the file `config/config.yaml` of your Contao installation:
 
 ```yaml
 contao_bootstrap_accordion:
