@@ -1,5 +1,0 @@
-/* The --bs-preview-* variables are defined by the core bundle (contaobootstrapcore/css/preview.css). */
-.bs-preview-accordion {
-    background: var(--bs-preview-bg);
-    border: 1px solid var(--bs-preview-border);
-}
